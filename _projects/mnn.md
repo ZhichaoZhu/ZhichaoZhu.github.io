@@ -282,7 +282,7 @@ Some publication scripts are tied to specific datasets, paths, or experiment env
 
 ## Summary
 
-`moment-neural-network` makes the stochastic statistics of spiking neural systems trainable in a deep learning framework. Instead of learning only the mean output of a network, it also learns uncertainty and correlation structure.
+[`moment-neural-network`](https://moment-neural-network.readthedocs.io/en/latest/) makes the stochastic statistics of spiking neural systems trainable in a deep learning framework. Instead of learning only the mean output of a network, it also learns uncertainty and correlation structure.
 
 From an engineering perspective, the repository provides a complete path: MNN layers, losses, training wrappers, tutorials, an MNIST example, MNN-to-SNN conversion, SNN simulation, and publication code. From a research perspective, it gives a concrete tool for studying how correlated neural variability can shape learning, inference, and neural coding.
 
