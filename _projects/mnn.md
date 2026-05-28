@@ -2,13 +2,11 @@
 layout: page
 title: Moment Neural Network
 img: assets/img/mnn_logo.png
-description: A moment-based paradigm for SNN
+description: Connecting Deep Learning and Spiking Neural Networks Through Second-Order Statistics
 importance: 1
 category: work
 related_publication: false
 ---
-
-# Moment Neural Network: Connecting Deep Learning and Spiking Neural Networks Through Second-Order Statistics
 
 Most neural networks treat neural activity as a deterministic value: one layer emits an activation vector, and the next layer transforms it. This abstraction is useful, but it leaves out a central feature of biological neural systems. Real neurons do not produce fixed values. They spike irregularly, fluctuate across trials, and often vary together through weak but meaningful correlations.
 
@@ -132,10 +130,16 @@ This step matters because the MNN is not only a mathematical abstraction over mo
 
 ## Quick Start
 
+Install the project through <code>pip</code>:
+```bash
+pip install moment-neural-network
+```
+
+
 Install the project from the repository root:
 
 ```bash
-python -m pip install -e .
+pip install moment-neural-network
 ```
 
 Create output and data directories:
