@@ -135,11 +135,10 @@ Install the project through <code>pip</code>:
 pip install moment-neural-network
 ```
 
-
-Install the project from the repository root:
+Alternatively, install the project from the repository root:
 
 ```bash
-pip install moment-neural-network
+python -m pip install -e .
 ```
 
 Create output and data directories:
