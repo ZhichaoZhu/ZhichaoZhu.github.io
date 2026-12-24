@@ -6,13 +6,33 @@ on:
 
 jobs:
   comment:
+    permissions:
+      pull-requests: write
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
       - name: PR comment with html diff 💬
-        uses: thollander/actions-comment-pull-request@v2
+        uses: actions/github-script@v8
         with:
-          comment_tag: prettier-failed
-          pr_number: ${{ github.event.client_payload.pr_number }}
-          message: |
-            Failed [prettier code check](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.event.client_payload.run_id }}). Check [this file](${{ github.event.client_payload.artifact_url }}) for more information.
+          script: |
+            const { pr_number, run_id, artifact_url } = context.payload.client_payload;
+            const artifact = new URL(artifact_url);
+            if (!/^[1-9]\d*$/.test(pr_number) || !/^[1-9]\d*$/.test(run_id) || artifact.protocol !== 'https:') {
+              throw new Error('Invalid prettier-failed-on-pr payload');
+            }
+
+            const { owner, repo } = context.repo;
+            const run = `${process.env.GITHUB_SERVER_URL}/${owner}/${repo}/actions/runs/${run_id}`;
+            // Keep the previous action's marker so existing comments are updated in place.
+            const marker = '<!-- thollander/actions-comment-pull-request "prettier-failed" -->';
+            const body = `Failed [prettier code check](${run}). Check [this file](<${artifact.href}>) for more information.\n${marker}`;
+            const target = { owner, repo, issue_number: Number(pr_number) };
+            const { issues } = github.rest;
+            for await (const { data } of github.paginate.iterator(issues.listComments, { ...target, per_page: 100 })) {
+              const existing = data.find(c => c.user?.login === 'github-actions[bot]' && c.body?.includes(marker));
+              if (existing) {
+                await issues.updateComment({ owner, repo, comment_id: existing.id, body });
+                return;
+              }
+            }
+            await issues.createComment({ ...target, body });
