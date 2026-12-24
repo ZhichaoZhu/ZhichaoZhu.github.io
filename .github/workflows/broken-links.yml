@@ -48,5 +48,13 @@ jobs:
         uses: lycheeverse/lychee-action@v2.1.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --user-agent 'curl/7.54' --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --exclude-path _posts/2023-04-24-videos.md --verbose --no-progress './**/*.md' './**/*.html'
+          # Verify this DOI in the registry because Nature's landing page intermittently returns 503.
+          args: >-
+            --user-agent 'curl/7.54'
+            --remap '^https://doi\.org/(10\.1038/s44460-026-00067-7)$ https://doi.org/api/handles/$1'
+            --exclude-path README.md
+            --exclude-path _pages/404.md
+            --exclude-path _pages/blog.md
+            --exclude-path _posts/2018-12-22-distill.md
+            --exclude-path _posts/2023-04-24-videos.md
+            --verbose --no-progress './**/*.md' './**/*.html'
